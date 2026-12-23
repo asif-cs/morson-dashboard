@@ -1,0 +1,68 @@
+/* File: assets/css/variables.css
+   Neutral chrome so the slides are the most colourful thing on the page.
+   --color-primary and --on-primary are set per install from the accent colour. */
+
+:root {
+    --color-primary: #2563eb;
+    --on-primary: #ffffff;
+    /* The accent is used as text too; darken it so pale accents stay readable. */
+    --primary-ink: color-mix(in srgb, var(--color-primary), black 38%);
+    --primary-wash: color-mix(in srgb, var(--color-primary) 13%, transparent);
+
+    --bg-app: #f1f2f5;
+    --bg-surface: #ffffff;
+    --bg-hover: #e9ebef;
+    --bg-input: #ffffff;
+    --bg-canvas: #dfe2e8;
+
+    --text-main: #16181d;
+    --text-muted: #5b6270;
+
+    --border: #d9dce3;
+    --border-strong: #8b92a1;
+
+    --danger: #c42b2b;
+    --danger-wash: #fbe9e9;
+    --success: #1c7a4a;
+    --warning-wash: #fdf0d2;
+    --warning-ink: #6b4700;
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 2px rgb(22 24 29 / .06), 0 2px 8px rgb(22 24 29 / .06);
+    --shadow-pop: 0 4px 12px rgb(22 24 29 / .1), 0 12px 40px rgb(22 24 29 / .18);
+
+    --sidebar-width: 248px;
+    --toolbar-height: 60px;
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --primary-ink: color-mix(in srgb, var(--color-primary), white 35%);
+    --primary-wash: color-mix(in srgb, var(--color-primary) 22%, transparent);
+
+    --bg-app: #121419;
+    --bg-surface: #1b1e25;
+    --bg-hover: #282c36;
+    --bg-input: #14161c;
+    --bg-canvas: #0b0d11;
+
+    --text-main: #eceef2;
+    --text-muted: #a0a7b5;
+
+    --border: #2f343f;
+    --border-strong: #6b7383;
+
+    --danger: #ff8a8a;
+    --danger-wash: #3c1d20;
+    --success: #6fd3a0;
+    --warning-wash: #3a2d10;
+    --warning-ink: #f5d48a;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow-pop: 0 4px 12px rgb(0 0 0 / .4), 0 12px 40px rgb(0 0 0 / .5);
+    color-scheme: dark;
+}
+
+.sidebar-collapsed { --sidebar-width: 68px; }

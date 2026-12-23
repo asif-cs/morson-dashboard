@@ -1,0 +1,10 @@
+.DS_Store
+
+# Live data: the deck, accounts and uploaded images
+/data/*
+!/data/.htaccess
+/uploads/*
+!/uploads/.htaccess
+.vs/
+.idea/
+.vscode/

@@ -1,0 +1,53 @@
+/* File: assets/css/modules/settings.css */
+
+.settings { width: min(760px, 100%); margin: 0 auto; padding: 22px 24px 80px; }
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { height: 38px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+.tabs button:hover { background: var(--bg-hover); }
+.tabs button[aria-selected="true"] { background: var(--primary-wash); color: var(--primary-ink); }
+.tabs button:focus-visible { outline-offset: -2px; }
+
+.settings section { display: grid; gap: 16px; }
+.card { display: grid; gap: 16px; padding: 22px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.card > .muted { margin-top: -10px; }
+.card > .btn { justify-self: start; }
+.card-head { display: flex; align-items: center; justify-content: space-between; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; }
+.switch-row span { display: grid; }
+.switch-row strong { font-weight: 500; }
+.range-row { display: flex; align-items: center; gap: 12px; }
+.range-row input { flex: 1; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.button-row form { margin: 0; }
+.accent-row, .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.accent-row .large { margin-right: 8px; }
+.logo-preview { display: grid; place-items: center; width: 72px; height: 72px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-app); color: var(--text-muted); }
+.logo-preview img { width: 100%; height: 100%; object-fit: contain; }
+
+.ticker-preview { display: flex; align-items: center; gap: 40px; height: 44px; padding: 0 18px; overflow: hidden; white-space: nowrap; border-radius: var(--radius); font-weight: 500; }
+.ticker-row { display: flex; align-items: center; gap: 2px; }
+.ticker-row .input { flex: 1; margin-right: 6px; }
+.screen-row { display: flex; align-items: flex-start; gap: 2px; }
+.screen-row > div { flex: 1; display: grid; gap: 4px; min-width: 0; margin-right: 6px; }
+.screen-row small, .source-url { overflow-wrap: anywhere; }
+.data-row .bad { color: var(--danger); }
+.button-row.nowrap { flex-wrap: nowrap; flex-shrink: 0; }
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.scroll-list { max-height: 300px; overflow: auto; }
+.data-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.data-row + .data-row { border-top: 1px solid var(--border); }
+.data-row > div { display: grid; min-width: 0; }
+.data-row strong { font-weight: 500; }
+.unused-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.unused-grid:empty { display: none; }
+.unused-grid img { width: 72px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg-hover); }
+.health-list { display: grid; grid-template-columns: max-content 1fr; gap: 8px 28px; margin: 0; }
+.health-list dt { color: var(--text-muted); }
+.health-list dd { margin: 0; }
+.health-list .bad { color: var(--danger); font-weight: 500; }
+.danger-card { grid-template-columns: 1fr auto; align-items: center; }
+
+@media (max-width: 560px) {
+    .settings { padding: 16px 16px 60px; }
+    .danger-card { grid-template-columns: 1fr; }
+}

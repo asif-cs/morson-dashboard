@@ -1,0 +1,70 @@
+/* File: assets/css/modules/layout.css: page shell, sidebar, toolbar and sign-in. */
+
+.app-layout { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); height: 100vh; height: 100dvh; transition: grid-template-columns .2s; }
+.app-main { display: flex; flex-direction: column; min-width: 0; overflow: auto; position: relative; }
+.page-notice { border-radius: 0; padding: 10px 28px; }
+
+.page-toolbar {
+    position: sticky; top: 0; z-index: 20; flex-shrink: 0;
+    display: flex; align-items: center; gap: 14px; height: var(--toolbar-height); padding: 0 28px;
+    background: var(--bg-surface); border-bottom: 1px solid var(--border);
+}
+.menu-btn { display: none; }
+
+/* --- Sidebar --- */
+.app-sidebar { display: flex; flex-direction: column; gap: 18px; padding: 12px; overflow: hidden; background: var(--bg-surface); border-right: 1px solid var(--border); }
+.brand-row { display: flex; align-items: center; gap: 4px; height: 36px; }
+.brand { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding-left: 6px; color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; }
+.brand-logo { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; color: var(--primary-ink); }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.brand-text, .nav-text, .slide-link-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-group { display: grid; gap: 2px; }
+.nav-item {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); text-decoration: none; text-align: left; font-weight: 500;
+}
+.nav-item .material-icons { font-size: 20px; }
+.nav-item:hover { background: var(--bg-hover); color: var(--text-main); }
+.nav-item.active { background: var(--primary-wash); color: var(--primary-ink); }
+.nav-item .muted { font-weight: 400; margin-left: 4px; }
+
+.slide-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1px; padding-top: 14px; border-top: 1px solid var(--border); }
+.slide-link { display: flex; align-items: center; gap: 10px; min-height: 34px; flex-shrink: 0; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-main); text-decoration: none; text-align: left; font-size: 13px; }
+.slide-link-number { width: 20px; flex-shrink: 0; text-align: center; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.slide-link-number .material-icons { font-size: 18px; vertical-align: middle; }
+.slide-row { position: relative; flex-shrink: 0; }
+.slide-row .slide-link { padding-right: 34px; }
+.slide-row .drag-grip { right: 3px; top: 2px; opacity: 0; }
+.slide-row:hover .drag-grip, .slide-row .drag-grip:focus-visible { opacity: 1; }
+.slide-row.dragging { opacity: .4; }
+@media (hover: none) { .slide-row .drag-grip { opacity: 1; } }
+.slide-link:hover { background: var(--bg-hover); }
+.slide-link.active { background: var(--primary-wash); color: var(--primary-ink); font-weight: 500; }
+.slide-link.is-hidden .slide-link-name { color: var(--text-muted); text-decoration: line-through; }
+.sidebar-footer { margin-top: auto; display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--border); }
+.sidebar-footer form { margin: 0; }
+.sidebar-overlay { display: none; }
+
+@media (min-width: 901px) {
+    .sidebar-collapsed .brand, .sidebar-collapsed .nav-text, .sidebar-collapsed .slide-link-name { display: none; }
+    .sidebar-collapsed .slide-row .drag-grip { display: none; }
+    .sidebar-collapsed .brand-row, .sidebar-collapsed .nav-item, .sidebar-collapsed .slide-link { justify-content: center; padding: 0; }
+}
+
+@media (max-width: 900px) {
+    .app-layout { grid-template-columns: minmax(0, 1fr); }
+    .menu-btn { display: inline-flex; margin-left: -8px; }
+    .page-toolbar { padding: 0 16px; }
+    .page-notice { padding: 10px 16px; }
+    .app-sidebar { position: fixed; z-index: 1000; inset: 0 auto 0 0; width: min(288px, 86vw); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
+    .sidebar-open .app-sidebar { visibility: visible; transform: none; box-shadow: var(--shadow-pop); }
+    .sidebar-open .sidebar-overlay { display: block; position: fixed; inset: 0; z-index: 999; background: rgb(12 14 18 / .5); }
+}
+
+/* --- Sign-in --- */
+.login-page { display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+.login-card { display: grid; gap: 22px; width: min(400px, 100%); padding: 36px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.login-brand { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.login-brand img { width: 64px; height: 64px; object-fit: contain; }
+.login-brand h1 { font-size: 22px; }
+.login-card form { display: grid; gap: 16px; }

@@ -1,0 +1,9 @@
+# Only the entry points, assets and uploads are public.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|data|views|tests)(/|$) - [F,L]
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+    RewriteRule ^(router\.php|README\.md)$ - [F,L]
+</IfModule>

@@ -1,0 +1,18 @@
+# Images only: never execute anything uploaded here.
+Options -ExecCGI -Indexes
+SetHandler default-handler
+
+<FilesMatch "(?i)\.(php\d?|phtml|phar|cgi|pl|py)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options nosniff
+    Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+</IfModule>
